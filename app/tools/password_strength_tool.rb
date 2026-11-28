@@ -3,9 +3,12 @@
 class PasswordStrengthTool < ApplicationTool
   description "Evaluate the strength and security of a password"
 
-  arguments do
-    required(:password).filled(:string).description("The password to evaluate")
-  end
+  input_schema(
+    properties: {
+      password: { type: "string", minLength: 1, description: "The password to evaluate" }
+    },
+    required: [ "password" ]
+  )
 
   def call(password:)
     evaluator = Passwords::StrengthEvaluator.new(password)

@@ -3,9 +3,12 @@
 class SiteSpecificPasswordTool < ApplicationTool
   description "Generate passwords for specific Japanese websites with their requirements"
 
-  arguments do
-    required(:site).filled(:string).description("Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal")
-  end
+  input_schema(
+    properties: {
+      site: { type: "string", minLength: 1, description: "Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal" }
+    },
+    required: [ "site" ]
+  )
 
   def call(site:)
     case site.downcase
