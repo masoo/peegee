@@ -30,17 +30,28 @@
     ja: { dash: '—', levels: ['非常に弱い', '弱い', '普通', '強い', '非常に強い'] },
   };
 
+  // guesses_log10 thresholds for lighting each of the 4 bars (10^8, 10^12,
+  // 10^16, 10^20). zxcvbn's score tops out at 10^10 guesses, so it can't tell a
+  // 12-char password from a 32-char one; the bars use guesses_log10 instead.
+  const BAR_THRESHOLDS = [8, 12, 16, 20];
+  // From this many bars on, the bars turn green (strong).
+  const STRONG_BARS = 3;
+
   // Map a server strength result ({ guesses_log10, score }) to display info.
-  // The score comes straight from zxcvbn (0-4), so the bars and label stay in
-  // sync with what the API and other clients report.
+  // The label comes straight from zxcvbn's score (0-4) so it matches what the
+  // API and other clients report; the bars are graded by guesses_log10.
   function strength(result) {
     const L = STRENGTH_LABELS[isJa() ? 'ja' : 'en'];
-    if (!result || result.score == null) return { score: 0, label: L.dash, guessesLog10: 0 };
+    if (!result || result.score == null) return { score: 0, bars: 0, strong: false, label: L.dash, guessesLog10: 0 };
     const score = result.score;
+    const log10 = result.guesses_log10 || 0;
+    const bars = BAR_THRESHOLDS.filter(t => log10 >= t).length;
     return {
       score,
+      bars,
+      strong: bars >= STRONG_BARS,
       label: L.levels[score] || L.dash,
-      guessesLog10: Math.round(result.guesses_log10 || 0),
+      guessesLog10: Math.round(log10),
     };
   }
 
