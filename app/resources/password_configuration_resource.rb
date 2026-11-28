@@ -85,6 +85,16 @@ class PasswordConfigurationResource < ApplicationResource
           allowed_symbols: '!"#$%&()+,-./:;<=>@[]^_{',
           special_requirement: "At least 2 of {uppercase, lowercase, numbers, symbols}; no documented max length. Allowed symbols are the officially published set.",
           site_url: "https://www.jal.co.jp/jp/ja/jmb/jmb-login/password/"
+        },
+        ana: {
+          name: "ANAマイレージクラブ",
+          length: 16,
+          min_length: 8,
+          max_length: 16,
+          required_types: [ "letters", "numbers" ],
+          forbidden_types: [ "symbols" ],
+          special_requirement: "Web password (site login). Must mix letters and numbers; upper/lower case combination is optional but case-sensitive.",
+          site_url: "https://www.ana.co.jp/"
         }
       },
       recommendations: {

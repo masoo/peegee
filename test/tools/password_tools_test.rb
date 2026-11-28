@@ -28,6 +28,20 @@ class PasswordToolsTest < ActiveSupport::TestCase
     assert_not result.key?(:entropy)
   end
 
+  test "SiteSpecificPasswordTool generates an ANA web password" do
+    result = SiteSpecificPasswordTool.new.call(site: "ana")
+
+    assert_equal "ANA Mileage Club", result[:site]
+    assert_match(/\A[A-Za-z0-9]{16}\z/, result[:password])
+    assert_equal 16, result[:requirements][:length][:max]
+  end
+
+  test "SiteSpecificPasswordTool lists ana in available sites" do
+    result = SiteSpecificPasswordTool.new.call(site: "unknown")
+
+    assert_includes result[:available_sites], "ana"
+  end
+
   test "PasswordStrengthTool evaluates a given password with guesses_log10" do
     result = PasswordStrengthTool.new.call(password: "correct horse battery staple")
 
