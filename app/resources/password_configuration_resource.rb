@@ -6,7 +6,7 @@ class PasswordConfigurationResource < ApplicationResource
   description "Available password generation options and site-specific requirements"
   mime_type "application/json"
 
-  def content
+  def self.content
     JSON.generate({
       general_options: {
         default_length: 32,

@@ -48,8 +48,7 @@ gem "thruster", require: false
 # Peegee
 gem "ddd_domain"
 gem "zxcvbn-ruby"
-gem "fast-mcp"
-gem "dry-schema"
+gem "mcp"
 gem "jb"
 group :development, :test do
   gem "standard", require: false

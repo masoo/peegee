@@ -3,14 +3,16 @@
 class PasswordGeneratorTool < ApplicationTool
   description "Generate a secure password with customizable options"
 
-  arguments do
-    optional(:length).filled(:integer).description("Password length (default: 32)")
-    optional(:include_uppercase).filled(:bool).description("Include uppercase letters (default: true)")
-    optional(:include_lowercase).filled(:bool).description("Include lowercase letters (default: true)")
-    optional(:include_numbers).filled(:bool).description("Include numbers (default: true)")
-    optional(:include_symbols).filled(:bool).description("Include symbols (default: true)")
-    optional(:exclude_lookalike).filled(:bool).description("Exclude lookalike characters like 0,o,O,1,l,I,|,g,q,9 (default: true)")
-  end
+  input_schema(
+    properties: {
+      length: { type: "integer", description: "Password length (default: 32)" },
+      include_uppercase: { type: "boolean", description: "Include uppercase letters (default: true)" },
+      include_lowercase: { type: "boolean", description: "Include lowercase letters (default: true)" },
+      include_numbers: { type: "boolean", description: "Include numbers (default: true)" },
+      include_symbols: { type: "boolean", description: "Include symbols (default: true)" },
+      exclude_lookalike: { type: "boolean", description: "Exclude lookalike characters like 0,o,O,1,l,I,|,g,q,9 (default: true)" }
+    }
+  )
 
   def call(
     length: 32,

@@ -173,18 +173,18 @@
   // request.base_url at render time. Falls back to the production URL.
   const MCP_URL =
     ($mcpCode && $mcpCode.closest('pre') && $mcpCode.closest('pre').dataset.mcpUrl) ||
-    'https://peegee.masoo.dev/mcp/sse';
+    'https://peegee.masoo.dev/mcp';
 
   const SNIPPETS = {
     claude: {
       hint: T.snippets.claude,
-      html: `<span class="prompt">$</span> claude mcp add --transport sse peegee \\\n    ${MCP_URL}`,
-      raw:  `$ claude mcp add --transport sse peegee \\\n    ${MCP_URL}`,
+      html: `<span class="prompt">$</span> claude mcp add --transport http peegee \\\n    ${MCP_URL}`,
+      raw:  `$ claude mcp add --transport http peegee \\\n    ${MCP_URL}`,
     },
     vscode: {
       hint: T.snippets.vscode,
-      html: `// .vscode/mcp.json\n{\n  <span class="str">"servers"</span>: {\n    <span class="str">"Peegee"</span>: {\n      <span class="str">"type"</span>: <span class="str">"sse"</span>,\n      <span class="str">"url"</span>: <span class="str">"${MCP_URL}"</span>\n    }\n  }\n}`,
-      raw:  `// .vscode/mcp.json\n{\n  "servers": {\n    "Peegee": {\n      "type": "sse",\n      "url": "${MCP_URL}"\n    }\n  }\n}`,
+      html: `// .vscode/mcp.json\n{\n  <span class="str">"servers"</span>: {\n    <span class="str">"Peegee"</span>: {\n      <span class="str">"type"</span>: <span class="str">"http"</span>,\n      <span class="str">"url"</span>: <span class="str">"${MCP_URL}"</span>\n    }\n  }\n}`,
+      raw:  `// .vscode/mcp.json\n{\n  "servers": {\n    "Peegee": {\n      "type": "http",\n      "url": "${MCP_URL}"\n    }\n  }\n}`,
     },
     cursor: {
       hint: T.snippets.cursor,

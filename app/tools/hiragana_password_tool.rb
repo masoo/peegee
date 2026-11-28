@@ -2,9 +2,11 @@
 class HiraganaPasswordTool < ApplicationTool
   description "Generate a password using only hiragana characters (for Japanese sites)"
 
-  arguments do
-    optional(:length).filled(:integer).description("Password length (default: 32)")
-  end
+  input_schema(
+    properties: {
+      length: { type: "integer", description: "Password length (default: 32)" }
+    }
+  )
 
   def call(length: 32)
     generator = Passwords::HiraganaGenerator.new
