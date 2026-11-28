@@ -143,6 +143,8 @@ nav.site ul a.sponsor-btn:hover { background: #b04f30; color: #fff; transform: t
 .strength .bar.strong { background: var(--ok); }
 .strength small { font-size: .75rem; color: var(--ink-3); }
 .strength strong { font-size: .75rem; font-weight: 500; color: var(--pico-muted-color); }
+/* guesses_log10 を指数で表示する（10^16 → 10<sup>16</sup>）。行の高さを崩さない */
+.strength sup { font-size: .72em; line-height: 0; }
 
 .pw-actions { display: flex; gap: .5rem; }
 .pw-actions button { margin: 0; padding: .75rem 1.15rem; font-size: .85rem; font-weight: 500; }
@@ -213,7 +215,9 @@ section.block.surface { background: #ffffff; border-top: 1px solid var(--line); 
 .site-card .strength { margin-top: auto; gap: .5rem; }
 .site-card .strength .bars { gap: 3px; }
 .site-card .strength .bar { width: 16px; }
+.site-card .strength { flex-wrap: wrap; }
 .site-card .strength strong { font-size: .68rem; }
+.site-card .strength small { font-size: .64rem; }
 
 /* Accordion using <details> for the extra Japan presets.
    column-reverse keeps the toggle visually centered below the cards,

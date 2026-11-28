@@ -47,9 +47,9 @@
   function applyBars($barsEl, s) {
     $barsEl.querySelectorAll('.bar').forEach((b, i) => {
       b.classList.remove('on', 'strong');
-      if (i < s.score) {
+      if (i < s.bars) {
         b.classList.add('on');
-        if (s.score >= 3) b.classList.add('strong');
+        if (s.strong) b.classList.add('strong');
       }
     });
   }
@@ -89,7 +89,7 @@
 
   // ---------- Japan presets ----------
   const TOP = ['kuroneko', 'sbisec', 'rakuten'];
-  const EXTRA = ['nenkin', 'smartex', 'jal'];
+  const EXTRA = ['nenkin', 'smartex', 'jal', 'ana'];
   const $topGrid = document.getElementById('sites-top');
   const $extraGrid = document.getElementById('sites-extra');
 
@@ -112,7 +112,8 @@
           <div class="bars">
             <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
           </div>
-          <strong class="site-strength-label">—</strong>
+          <strong>${JA ? '推測 ' : ''}10<sup class="site-guesses">0</sup>${JA ? ' 回' : ' guesses'}</strong>
+          <small class="site-strength-label">—</small>
         </div>
         <div class="pw-row">
           <code class="site-pw">…</code>
@@ -141,12 +142,14 @@
     const $pw = card.querySelector('.site-pw');
     const $sbars = card.querySelector('.bars');
     const $slabel = card.querySelector('.site-strength-label');
+    const $sguesses = card.querySelector('.site-guesses');
 
     async function fill() {
       const data = await sitePassword(id);
       $pw.textContent = data.password;
       const s = PG.strength(data);
       $slabel.textContent = s.label;
+      $sguesses.textContent = s.guessesLog10;
       applyBars($sbars, s);
     }
 

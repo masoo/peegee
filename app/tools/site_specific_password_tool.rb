@@ -5,7 +5,7 @@ class SiteSpecificPasswordTool < ApplicationTool
 
   input_schema(
     properties: {
-      site: { type: "string", minLength: 1, description: "Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal" }
+      site: { type: "string", minLength: 1, description: "Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal, ana" }
     },
     required: [ "site" ]
   )
@@ -24,10 +24,12 @@ class SiteSpecificPasswordTool < ApplicationTool
       generate_password(generator: Www::RakutenBankCoJp.new, site: "Rakuten Bank")
     when "jal", "jal_mileage_bank", "jmb"
       generate_password(generator: Www::JalCoJp.new, site: "JAL Mileage Bank")
+    when "ana", "ana_mileage_club", "amc"
+      generate_password(generator: Www::AnaCoJp.new, site: "ANA Mileage Club")
     else
       {
         error: "Unknown site: #{site}",
-        available_sites: [ "sbi_securities", "nenkinnet", "kuroneko_members", "smart_ex", "rakuten_bank", "jal" ]
+        available_sites: [ "sbi_securities", "nenkinnet", "kuroneko_members", "smart_ex", "rakuten_bank", "jal", "ana" ]
       }
     end
   end
