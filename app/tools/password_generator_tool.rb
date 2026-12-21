@@ -5,7 +5,7 @@ class PasswordGeneratorTool < ApplicationTool
 
   input_schema(
     properties: {
-      length: { type: "integer", description: "Password length (default: 32)" },
+      length: { type: "integer", minimum: MIN_LENGTH, maximum: MAX_LENGTH, description: "Password length (#{MIN_LENGTH}-#{MAX_LENGTH}, default: 32)" },
       include_uppercase: { type: "boolean", description: "Include uppercase letters (default: true)" },
       include_lowercase: { type: "boolean", description: "Include lowercase letters (default: true)" },
       include_numbers: { type: "boolean", description: "Include numbers (default: true)" },

@@ -1,5 +1,9 @@
 # MCP server application tool base class
 class ApplicationTool < MCP::Tool
+  # Password length accepted from clients. The upper limit keeps a single request from exhausting memory or CPU.
+  MIN_LENGTH = 8
+  MAX_LENGTH = 128
+
   class << self
     # Keep the class name as the tool name (e.g. "PasswordGeneratorTool") as it was with fast-mcp,
     # instead of the mcp gem's default snake_case handle.
