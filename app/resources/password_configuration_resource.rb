@@ -10,7 +10,7 @@ class PasswordConfigurationResource < ApplicationResource
     JSON.generate({
       general_options: {
         default_length: 32,
-        available_lengths: (8..128).to_a,
+        available_lengths: (ApplicationTool::MIN_LENGTH..ApplicationTool::MAX_LENGTH).to_a,
         character_types: {
           uppercase: "A-Z",
           lowercase: "a-z",

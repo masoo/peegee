@@ -5,7 +5,7 @@ class PasswordStrengthTool < ApplicationTool
 
   input_schema(
     properties: {
-      password: { type: "string", minLength: 1, description: "The password to evaluate" }
+      password: { type: "string", minLength: 1, maxLength: MAX_LENGTH, description: "The password to evaluate (up to #{MAX_LENGTH} characters)" }
     },
     required: [ "password" ]
   )

@@ -44,6 +44,36 @@ class McpControllerTest < ActionDispatch::IntegrationTest
     assert rpc_result["isError"]
   end
 
+  test "tools/call rejects password lengths out of range" do
+    %w[PasswordGeneratorTool HiraganaPasswordTool].each do |tool|
+      [ -1, 0, 7, 129, 5_000_000 ].each do |length|
+        post_rpc "tools/call", name: tool, arguments: { length: length }
+
+        assert_response :success
+        assert rpc_result["isError"], "#{tool} accepted length #{length}"
+      end
+    end
+  end
+
+  test "tools/call accepts the minimum and maximum password lengths" do
+    %w[PasswordGeneratorTool HiraganaPasswordTool].each do |tool|
+      [ 8, 128 ].each do |length|
+        post_rpc "tools/call", name: tool, arguments: { length: length }
+
+        assert_not rpc_result["isError"], "#{tool} rejected length #{length}"
+        assert_equal length, rpc_result["structuredContent"]["length"]
+      end
+    end
+  end
+
+  test "tools/call limits the length of the password to evaluate" do
+    post_rpc "tools/call", name: "PasswordStrengthTool", arguments: { password: "a" * 128 }
+    assert_not rpc_result["isError"]
+
+    post_rpc "tools/call", name: "PasswordStrengthTool", arguments: { password: "a" * 129 }
+    assert rpc_result["isError"]
+  end
+
   test "resources/read returns the password configuration" do
     post_rpc "resources/read", uri: "password/configuration"
 

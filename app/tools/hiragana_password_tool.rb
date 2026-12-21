@@ -4,7 +4,7 @@ class HiraganaPasswordTool < ApplicationTool
 
   input_schema(
     properties: {
-      length: { type: "integer", description: "Password length (default: 32)" }
+      length: { type: "integer", minimum: MIN_LENGTH, maximum: MAX_LENGTH, description: "Password length (#{MIN_LENGTH}-#{MAX_LENGTH}, default: 32)" }
     }
   )
 
