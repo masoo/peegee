@@ -8,4 +8,10 @@ class TopControllerTest < ActionDispatch::IntegrationTest
     assert_select ".chip", text: /Generated on our server/
     assert_no_match(/in your browser|never sent/i, response.body)
   end
+
+  test "lists the MCP tools that the server provides" do
+    get root_path
+
+    assert_equal McpController::TOOLS.map(&:name).sort, css_select(".tools-list .name").map(&:text).sort
+  end
 end
