@@ -84,7 +84,12 @@ Rails.application.configure do
   #   "example.com",     # Allow requests from example.com
   #   /.*\.example\.com/ # Allow requests from subdomains like `www.example.com`
   # ]
+  config.hosts = [
+    "peegee.masoo.dev",  # Public domain, served through Cloudflare
+    "peegee-prd.fly.dev" # Direct access to the Fly.io app, bypassing Cloudflare
+  ]
   #
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+  config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 end
