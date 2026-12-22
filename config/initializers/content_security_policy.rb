@@ -27,3 +27,23 @@
 #   # Report violations without enforcing the policy.
 #   # config.content_security_policy_report_only = true
 # end
+
+Rails.application.configure do
+  config.content_security_policy do |policy|
+    policy.default_src     :self
+    policy.base_uri        :none
+    policy.form_action     :self
+    policy.frame_ancestors :self
+    policy.img_src         :self, :data # Pico CSS uses data: icons
+    policy.object_src      :none
+    # Cloudflare Web Analytics injects its beacon into the pages it proxies.
+    # The beacon reports to /cdn-cgi/rum on our own domain, so connect-src needs no extra host.
+    policy.script_src      :self, "https://static.cloudflareinsights.com"
+    policy.style_src       :self
+  end
+
+  # The inline importmap scripts need a nonce. The session id is not used as in the
+  # default above, because it is empty on the first visit.
+  config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(16) }
+  config.content_security_policy_nonce_directives = %w[script-src]
+end
