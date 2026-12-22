@@ -83,6 +83,16 @@ class McpControllerTest < ActionDispatch::IntegrationTest
     assert_equal 32, JSON.parse(content["text"])["general_options"]["default_length"]
   end
 
+  test "password configuration matches the Kuroneko Members generator" do
+    post_rpc "resources/read", uri: "password/configuration"
+    config = JSON.parse(rpc_result["contents"].first["text"]).dig("site_specific_requirements", "kuroneko_members")
+    password = Www::KuronekoyamatoCoJp.new.create
+
+    assert_equal password.length, config["length"]
+    assert_equal %w[letters numbers symbols], config["required_types"]
+    assert_not config.key?("forbidden_types")
+  end
+
   test "rejects requests to an unknown host" do
     host! "evil.example"
     post_rpc "tools/list"

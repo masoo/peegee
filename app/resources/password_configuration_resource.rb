@@ -57,9 +57,12 @@ class PasswordConfigurationResource < ApplicationResource
         },
         kuroneko_members: {
           name: "クロネコメンバーズ",
-          length: 12,
-          required_types: [ "uppercase", "lowercase" ],
-          forbidden_types: [ "numbers", "symbols" ],
+          length: Www::KuronekoyamatoCoJp::PASSWORD_LENGTH,
+          min_length: 8,
+          max_length: 15,
+          required_types: [ "letters", "numbers", "symbols" ],
+          allowed_symbols: Www::KuronekoyamatoCoJp::KURONEKO_SYMBOLS.join,
+          special_requirement: "At least 2 of {letters, numbers, symbols}; generated passwords include all 3.",
           site_url: "https://www.kuronekoyamato.co.jp"
         },
         smart_ex: {

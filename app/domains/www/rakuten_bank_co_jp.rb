@@ -35,7 +35,7 @@ module Www
       generators[3].create(size: 1, seeds: RAKUTEN_SYMBOLS)
       generators[4].create(size: PASSWORD_LENGTH - 4, seeds: SEEDS)
       base_characters = generators.flat_map { |generator| generator.password.chars }
-      @password = base_characters.shuffle.join
+      @password = base_characters.shuffle(random: SecureRandom).join
     end
 
     # LLM requirements

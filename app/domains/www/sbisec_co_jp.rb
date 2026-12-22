@@ -32,7 +32,7 @@ module Www
       generators[2].create(size: 1, seeds: Passwords::StandardGenerator::DEFAULT_NUMBERS)
       generators[3].create(size: PASSWORD_LENGTH - 4, seeds: SEEDS)
       base_characters = generators[0].password.chars + generators[1].password.chars + generators[2].password.chars + generators[3].password.chars
-      @password = base_characters.shuffle.join
+      @password = base_characters.shuffle(random: SecureRandom).join
     end
 
     ## LLM requirements

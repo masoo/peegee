@@ -12,6 +12,9 @@ class ApplicationController < ActionController::Base
 
   # Renders password response in different formats based on request type.
   def render_password_response
+    # Keep generated passwords out of browser and proxy caches.
+    no_store
+
     respond_to do |format|
       format.json do
         render layout: false, formats: [ :json ], content_type: "application/json"
