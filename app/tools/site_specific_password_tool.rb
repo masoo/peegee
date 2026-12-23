@@ -5,7 +5,7 @@ class SiteSpecificPasswordTool < ApplicationTool
 
   input_schema(
     properties: {
-      site: { type: "string", minLength: 1, description: "Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal, ana, airdo, mufg_bank" }
+      site: { type: "string", minLength: 1, description: "Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal, ana, airdo, mufg_bank, au_jibun_bank" }
     },
     required: [ "site" ]
   )
@@ -30,10 +30,12 @@ class SiteSpecificPasswordTool < ApplicationTool
       generate_password(generator: Www::AirdoJp.new, site: "My AIRDO")
     when "mufg_bank", "mufg", "mufg_direct"
       generate_password(generator: Www::BkMufgJp.new, site: "MUFG Bank")
+    when "au_jibun_bank", "jibun_bank", "jibunbank"
+      generate_password(generator: Www::JibunbankCoJp.new, site: "au Jibun Bank")
     else
       {
         error: "Unknown site: #{site}",
-        available_sites: [ "sbi_securities", "nenkinnet", "kuroneko_members", "smart_ex", "rakuten_bank", "jal", "ana", "airdo", "mufg_bank" ]
+        available_sites: [ "sbi_securities", "nenkinnet", "kuroneko_members", "smart_ex", "rakuten_bank", "jal", "ana", "airdo", "mufg_bank", "au_jibun_bank" ]
       }
     end
   end
