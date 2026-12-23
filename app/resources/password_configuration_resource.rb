@@ -118,6 +118,16 @@ class PasswordConfigurationResource < ApplicationResource
           allowed_symbols: Www::BkMufgJp::MUFG_SYMBOLS.join,
           special_requirement: "IB login password. At least 2 of {letters, numbers, symbols}; generated passwords include all 3.",
           site_url: "https://directg.s.bk.mufg.jp/refresh/ib_help_sp/shokai_touroku.html"
+        },
+        au_jibun_bank: {
+          name: "auじぶん銀行",
+          length: Www::JibunbankCoJp::PASSWORD_LENGTH,
+          min_length: Www::JibunbankCoJp::MIN_LENGTH,
+          max_length: Www::JibunbankCoJp::MAX_LENGTH,
+          required_types: [ "letters", "numbers" ],
+          allowed_symbols: Www::JibunbankCoJp::JIBUNBANK_SYMBOLS.join,
+          special_requirement: "Must include both letters and numbers; symbols are optional and limited to the published set.",
+          site_url: "https://help.jibunbank.co.jp/faq_detail.html?id=518"
         }
       },
       recommendations: {
