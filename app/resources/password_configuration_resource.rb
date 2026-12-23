@@ -98,6 +98,16 @@ class PasswordConfigurationResource < ApplicationResource
           forbidden_types: [ "symbols" ],
           special_requirement: "Web password (site login). Must mix letters and numbers; upper/lower case combination is optional but case-sensitive.",
           site_url: "https://www.ana.co.jp/"
+        },
+        airdo: {
+          name: "My AIRDO",
+          length: Www::AirdoJp::PASSWORD_LENGTH,
+          min_length: Www::AirdoJp::MIN_LENGTH,
+          max_length: Www::AirdoJp::MAX_LENGTH,
+          required_types: [ "uppercase", "lowercase", "numbers", "symbols" ],
+          allowed_symbols: Www::AirdoJp::AIRDO_SYMBOLS.join,
+          special_requirement: "At least 3 of {uppercase, lowercase, numbers, symbols}; generated passwords include all 4.",
+          site_url: "https://www.airdo.jp/news/2024/news-9966.html"
         }
       },
       recommendations: {

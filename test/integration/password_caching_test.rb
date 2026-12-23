@@ -3,7 +3,7 @@ require "test_helper"
 class PasswordCachingTest < ActionDispatch::IntegrationTest
   PATHS = %w[
     /g /japanese_secret_questions /ana.co.jp /jal.co.jp /kuronekoyamato.co.jp
-    /nenkin.go.jp /rakuten-bank.co.jp /sbisec.co.jp /smart-ex.jp
+    /nenkin.go.jp /rakuten-bank.co.jp /sbisec.co.jp /smart-ex.jp /airdo.jp
   ].freeze
 
   test "password responses are not stored in caches" do
