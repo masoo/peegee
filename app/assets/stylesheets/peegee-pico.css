@@ -440,3 +440,36 @@ section.hero-block { padding: 5.5rem 2.5rem 4rem; border-bottom: 1px solid var(-
   line-height: 1.4;
   color: var(--ink-3);
 }
+
+
+/* Tablets and phones. Kept at the end of the file to override the rules above.
+   minmax(0, 1fr) keeps long passwords and code from widening the columns. */
+@media (max-width: 960px) {
+  .sites-grid, details.more-sites .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .two-col p { max-width: 33.75rem; }
+}
+@media (max-width: 720px) {
+  nav.site { flex-wrap: wrap; gap: .75rem; padding: 1rem 1.25rem; }
+  nav.site ul { flex-wrap: wrap; gap: .5rem .9rem; }
+  nav.site ul li { padding: 0; }
+  nav.site ul a { margin: 0; }
+  nav.site ul a:not(.sponsor-btn) { padding: .4rem 0; }
+
+  section.hero-block { padding: 3rem 1.25rem 2.5rem; }
+  section.block { padding: 3rem 1.25rem; }
+  footer.site { flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1.5rem 1.25rem; }
+
+  h1.hero { font-size: clamp(2rem, 9.6vw, 4rem); line-height: 1.1; }
+
+  .pw-card-body { flex-direction: column; align-items: stretch; padding: 1.5rem 1.25rem 1.25rem; }
+  .pw-main { flex: none; }
+  .pw-display { font-size: 1.5rem; line-height: 1.3; }
+  .pw-actions button { flex: 1; }
+}
+@media (max-width: 600px) {
+  .sites-grid, details.more-sites .more-grid { grid-template-columns: minmax(0, 1fr); }
+  .endpoints .row { flex-wrap: wrap; gap: .25rem .875rem; }
+  .endpoints .path { min-width: 0; overflow-wrap: anywhere; }
+  .endpoints .desc { flex-basis: 100%; }
+}
