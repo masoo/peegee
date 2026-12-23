@@ -55,7 +55,7 @@ html, body { background: var(--pico-background-color); }
 body { margin: 0; }
 
 /* Container: cap width and center, similar to Pico's default. */
-.page { max-width: 1100px; margin: 0 auto; padding: 0 2.5rem; }
+.page { max-width: 1100px; margin: 0 auto; }
 
 /* Top nav — semantic <nav><ul> structure */
 nav.site {
@@ -129,6 +129,7 @@ nav.site ul a.sponsor-btn:hover { background: #b04f30; color: #fff; transform: t
   padding: 2.5rem 2.25rem 1.75rem;
   display: flex; gap: 1.5rem; align-items: center;
 }
+.pw-main { flex: 1; min-width: 0; }
 .pw-display {
   flex: 1; min-width: 0;
   font-family: var(--pico-font-family-monospace);
@@ -177,6 +178,7 @@ section.block.surface { background: #ffffff; border-top: 1px solid var(--line); 
   display: flex; align-items: baseline; justify-content: space-between;
   margin-bottom: 1.75rem;
 }
+.sites-head h2 { margin: 0; font-size: 2rem; line-height: 1.1; letter-spacing: -0.025em; }
 .sites-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .875rem; }
 .site-card {
   padding: 1.25rem 1.35rem; border-radius: 14px;
