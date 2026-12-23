@@ -36,9 +36,7 @@ Rails.application.configure do
     policy.frame_ancestors :self
     policy.img_src         :self, :data # Pico CSS uses data: icons
     policy.object_src      :none
-    # Cloudflare Web Analytics injects its beacon into the pages it proxies.
-    # The beacon reports to /cdn-cgi/rum on our own domain, so connect-src needs no extra host.
-    policy.script_src      :self, "https://static.cloudflareinsights.com"
+    policy.script_src      :self
     policy.style_src       :self
   end
 
