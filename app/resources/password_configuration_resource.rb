@@ -108,6 +108,16 @@ class PasswordConfigurationResource < ApplicationResource
           allowed_symbols: Www::AirdoJp::AIRDO_SYMBOLS.join,
           special_requirement: "At least 3 of {uppercase, lowercase, numbers, symbols}; generated passwords include all 4.",
           site_url: "https://www.airdo.jp/news/2024/news-9966.html"
+        },
+        mufg_bank: {
+          name: "三菱UFJ銀行（三菱UFJダイレクト）",
+          length: Www::BkMufgJp::PASSWORD_LENGTH,
+          min_length: Www::BkMufgJp::MIN_LENGTH,
+          max_length: Www::BkMufgJp::MAX_LENGTH,
+          required_types: [ "letters", "numbers", "symbols" ],
+          allowed_symbols: Www::BkMufgJp::MUFG_SYMBOLS.join,
+          special_requirement: "IB login password. At least 2 of {letters, numbers, symbols}; generated passwords include all 3.",
+          site_url: "https://directg.s.bk.mufg.jp/refresh/ib_help_sp/shokai_touroku.html"
         }
       },
       recommendations: {

@@ -4,6 +4,7 @@ class PasswordCachingTest < ActionDispatch::IntegrationTest
   PATHS = %w[
     /g /japanese_secret_questions /ana.co.jp /jal.co.jp /kuronekoyamato.co.jp
     /nenkin.go.jp /rakuten-bank.co.jp /sbisec.co.jp /smart-ex.jp /airdo.jp
+    /bk.mufg.jp
   ].freeze
 
   test "password responses are not stored in caches" do
