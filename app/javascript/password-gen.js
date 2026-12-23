@@ -15,6 +15,7 @@
     airdo: { label: 'My AIRDO', hint: '8-20 chars · 3+ of upper/lower/number/symbol', endpoint: '/airdo.jp.json' },
     mufg: { label: 'MUFG Bank', hint: '8-16 chars · 2+ of letters/numbers/symbols', endpoint: '/bk.mufg.jp.json' },
     jibun: { label: 'au Jibun Bank', hint: '6-16 chars · letters + numbers (+ symbols)', endpoint: '/jibunbank.co.jp.json' },
+    sonybank: { label: 'Sony Bank', hint: '8-32 chars · letters + numbers (+ symbols)', endpoint: '/sonybank.jp.json' },
   };
   const SITE_JA = {
     kuroneko: { label: 'クロネコメンバーズ', hint: '8〜15文字 · 英字 + 数字 + 記号',           endpoint: '/kuronekoyamato.co.jp.json' },
@@ -27,6 +28,7 @@
     airdo: { label: 'My AIRDO', hint: '8〜20文字 · 大文字/小文字/数字/記号から3種類以上', endpoint: '/airdo.jp.json' },
     mufg: { label: '三菱UFJ銀行', hint: '8〜16文字 · 英字/数字/記号から2種類以上', endpoint: '/bk.mufg.jp.json' },
     jibun: { label: 'auじぶん銀行', hint: '6〜16文字 · 英字 + 数字（記号も可）', endpoint: '/jibunbank.co.jp.json' },
+    sonybank: { label: 'ソニー銀行', hint: '8〜32文字 · 英字 + 数字（記号も可）', endpoint: '/sonybank.jp.json' },
   };
   const SITE = new Proxy({}, { get: (_, k) => (isJa() ? SITE_JA : SITE_EN)[k] });
 
