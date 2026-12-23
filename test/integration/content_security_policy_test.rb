@@ -3,13 +3,14 @@ require "test_helper"
 class ContentSecurityPolicyTest < ActionDispatch::IntegrationTest
   OLD_BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.0.0 Safari/537.36"
 
-  test "pages do not allow inline scripts and styles without a nonce" do
+  test "pages only allow our own scripts and styles" do
     [ root_path, ja_index_path ].each do |path|
       get path
 
       assert_response :success
       assert_no_match(/unsafe/, response.headers["Content-Security-Policy"])
       assert_equal [ "'self'" ], directives["style-src"]
+      assert_equal [ "'self'" ], directives["script-src"].grep_v(/\A'nonce-/)
       assert_empty css_select("[style], style"), path
     end
   end
