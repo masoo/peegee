@@ -89,7 +89,7 @@
 
   // ---------- Japan presets ----------
   const TOP = ['kuroneko', 'sbisec', 'rakuten'];
-  const EXTRA = ['nenkin', 'smartex', 'jal', 'ana'];
+  const EXTRA = ['nenkin', 'smartex', 'jal', 'ana', 'airdo'];
   const $topGrid = document.getElementById('sites-top');
   const $extraGrid = document.getElementById('sites-extra');
 

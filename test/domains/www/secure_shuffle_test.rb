@@ -3,7 +3,7 @@ require "test_helper"
 class SecureShuffleTest < ActiveSupport::TestCase
   GENERATORS = [
     Www::AnaCoJp, Www::JalCoJp, Www::KuronekoyamatoCoJp, Www::NenkinGoJp,
-    Www::RakutenBankCoJp, Www::SbisecCoJp, Www::SmartExJp
+    Www::RakutenBankCoJp, Www::SbisecCoJp, Www::SmartExJp, Www::AirdoJp
   ].freeze
 
   # Ruby's default random number generator is predictable, so generators must not draw from it.

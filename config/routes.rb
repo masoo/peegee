@@ -21,5 +21,6 @@ Rails.application.routes.draw do
   get "smart-ex.jp", to: "smart_ex_jp#index", as: "smart_ex_jp"
   get "jal.co.jp", to: "jal_co_jp#index", as: "jal_co_jp"
   get "ana.co.jp", to: "ana_co_jp#index", as: "ana_co_jp"
+  get "airdo.jp", to: "airdo_jp#index", as: "airdo_jp"
   match "mcp", to: "mcp#handle", via: [ :get, :post, :delete ]
 end
