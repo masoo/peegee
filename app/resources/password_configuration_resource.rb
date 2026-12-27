@@ -178,6 +178,16 @@ class PasswordConfigurationResource < ApplicationResource
           forbidden_types: [ "symbols" ],
           special_requirement: "Login password for Yucho Direct. Must include an uppercase letter, a lowercase letter and a number.",
           site_url: "https://www.jp-bank.japanpost.jp/aboutus/press/2021/pdf/pr210409_02.pdf"
+        },
+        peach: {
+          name: "Peach アカウント",
+          length: Www::FlypeachCom::PASSWORD_LENGTH,
+          min_length: Www::FlypeachCom::MIN_LENGTH,
+          max_length: Www::FlypeachCom::MAX_LENGTH,
+          required_types: [ "letters", "numbers" ],
+          allowed_symbols: Www::FlypeachCom::PEACH_SYMBOLS.join,
+          special_requirement: "Must include both letters and numbers; symbols are optional.",
+          site_url: "https://booking.flypeach.com/jp/members/register"
         }
       },
       recommendations: {
