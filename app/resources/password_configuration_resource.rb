@@ -148,6 +148,16 @@ class PasswordConfigurationResource < ApplicationResource
           forbidden_types: [ "symbols" ],
           special_requirement: "Must include a number, an uppercase letter and a lowercase letter.",
           site_url: "https://www.bank-daiwa.co.jp/faq/detail/1018.html"
+        },
+        fda: {
+          name: "FDAメンバーズ（フジドリームエアラインズ）",
+          length: Www::FujidreamCoJp::PASSWORD_LENGTH,
+          min_length: Www::FujidreamCoJp::MIN_LENGTH,
+          max_length: Www::FujidreamCoJp::MAX_LENGTH,
+          required_types: [ "uppercase", "lowercase", "numbers" ],
+          forbidden_types: [ "symbols" ],
+          special_requirement: "Must combine uppercase letters, lowercase letters and numbers.",
+          site_url: "https://members.fujidream.co.jp/memberinfomation/register"
         }
       },
       recommendations: {

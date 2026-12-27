@@ -112,6 +112,20 @@ class PasswordToolsTest < ActiveSupport::TestCase
     assert_includes result[:available_sites], "daiwa_next_bank"
   end
 
+  test "SiteSpecificPasswordTool generates a password for FDA Members" do
+    result = SiteSpecificPasswordTool.new.call(site: "fda")
+
+    assert_equal "FDA Members", result[:site]
+    assert_equal 16, result[:password].length
+    assert_equal 8, result[:requirements][:length][:min]
+  end
+
+  test "SiteSpecificPasswordTool lists fda in available sites" do
+    result = SiteSpecificPasswordTool.new.call(site: "unknown")
+
+    assert_includes result[:available_sites], "fda"
+  end
+
   test "PasswordStrengthTool evaluates a given password with guesses_log10" do
     result = PasswordStrengthTool.new.call(password: "correct horse battery staple")
 
