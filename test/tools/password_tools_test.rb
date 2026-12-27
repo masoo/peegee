@@ -126,6 +126,20 @@ class PasswordToolsTest < ActiveSupport::TestCase
     assert_includes result[:available_sites], "fda"
   end
 
+  test "SiteSpecificPasswordTool generates a password for Vpass" do
+    result = SiteSpecificPasswordTool.new.call(site: "vpass")
+
+    assert_equal "Vpass", result[:site]
+    assert_equal 20, result[:password].length
+    assert_equal 6, result[:requirements][:length][:min]
+  end
+
+  test "SiteSpecificPasswordTool lists vpass in available sites" do
+    result = SiteSpecificPasswordTool.new.call(site: "unknown")
+
+    assert_includes result[:available_sites], "vpass"
+  end
+
   test "PasswordStrengthTool evaluates a given password with guesses_log10" do
     result = PasswordStrengthTool.new.call(password: "correct horse battery staple")
 
