@@ -168,6 +168,16 @@ class PasswordConfigurationResource < ApplicationResource
           forbidden_types: [ "symbols" ],
           special_requirement: "Must mix letters and numbers. Must differ from the Vpass ID.",
           site_url: "https://faq-mem.smbc-card.com/--69969b9ed62a40eaeef92653"
+        },
+        yucho_bank: {
+          name: "ゆうちょ銀行（ゆうちょダイレクト）",
+          length: Www::JpBankJapanpostJp::PASSWORD_LENGTH,
+          min_length: Www::JpBankJapanpostJp::MIN_LENGTH,
+          max_length: Www::JpBankJapanpostJp::MAX_LENGTH,
+          required_types: [ "uppercase", "lowercase", "numbers" ],
+          forbidden_types: [ "symbols" ],
+          special_requirement: "Login password for Yucho Direct. Must include an uppercase letter, a lowercase letter and a number.",
+          site_url: "https://www.jp-bank.japanpost.jp/aboutus/press/2021/pdf/pr210409_02.pdf"
         }
       },
       recommendations: {

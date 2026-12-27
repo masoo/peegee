@@ -140,6 +140,20 @@ class PasswordToolsTest < ActiveSupport::TestCase
     assert_includes result[:available_sites], "vpass"
   end
 
+  test "SiteSpecificPasswordTool generates a password for Japan Post Bank" do
+    result = SiteSpecificPasswordTool.new.call(site: "yucho_bank")
+
+    assert_equal "Japan Post Bank", result[:site]
+    assert_equal 12, result[:password].length
+    assert_equal 8, result[:requirements][:length][:min]
+  end
+
+  test "SiteSpecificPasswordTool lists yucho_bank in available sites" do
+    result = SiteSpecificPasswordTool.new.call(site: "unknown")
+
+    assert_includes result[:available_sites], "yucho_bank"
+  end
+
   test "PasswordStrengthTool evaluates a given password with guesses_log10" do
     result = PasswordStrengthTool.new.call(password: "correct horse battery staple")
 

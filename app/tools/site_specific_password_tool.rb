@@ -5,7 +5,7 @@ class SiteSpecificPasswordTool < ApplicationTool
 
   input_schema(
     properties: {
-      site: { type: "string", minLength: 1, description: "Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal, ana, airdo, mufg_bank, au_jibun_bank, sony_bank, daiwa_next_bank, fda, vpass" }
+      site: { type: "string", minLength: 1, description: "Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal, ana, airdo, mufg_bank, au_jibun_bank, sony_bank, daiwa_next_bank, fda, vpass, yucho_bank" }
     },
     required: [ "site" ]
   )
@@ -40,10 +40,12 @@ class SiteSpecificPasswordTool < ApplicationTool
       generate_password(generator: Www::FujidreamCoJp.new, site: "FDA Members")
     when "vpass", "smbc_card"
       generate_password(generator: Www::SmbcCardCom.new, site: "Vpass")
+    when "yucho_bank", "yucho", "yucho_direct", "japan_post_bank"
+      generate_password(generator: Www::JpBankJapanpostJp.new, site: "Japan Post Bank")
     else
       {
         error: "Unknown site: #{site}",
-        available_sites: [ "sbi_securities", "nenkinnet", "kuroneko_members", "smart_ex", "rakuten_bank", "jal", "ana", "airdo", "mufg_bank", "au_jibun_bank", "sony_bank", "daiwa_next_bank", "fda", "vpass" ]
+        available_sites: [ "sbi_securities", "nenkinnet", "kuroneko_members", "smart_ex", "rakuten_bank", "jal", "ana", "airdo", "mufg_bank", "au_jibun_bank", "sony_bank", "daiwa_next_bank", "fda", "vpass", "yucho_bank" ]
       }
     end
   end
