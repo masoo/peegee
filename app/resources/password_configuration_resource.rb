@@ -128,6 +128,16 @@ class PasswordConfigurationResource < ApplicationResource
           allowed_symbols: Www::JibunbankCoJp::JIBUNBANK_SYMBOLS.join,
           special_requirement: "Must include both letters and numbers; symbols are optional and limited to the published set.",
           site_url: "https://help.jibunbank.co.jp/faq_detail.html?id=518"
+        },
+        sony_bank: {
+          name: "ソニー銀行",
+          length: Www::SonybankJp::PASSWORD_LENGTH,
+          min_length: Www::SonybankJp::MIN_LENGTH,
+          max_length: Www::SonybankJp::MAX_LENGTH,
+          required_types: [ "letters", "numbers" ],
+          allowed_symbols: Www::SonybankJp::SONYBANK_SYMBOLS.join,
+          special_requirement: "Must include at least one letter and one number; symbols are optional and limited to the published set.",
+          site_url: "https://sonybank.jp/corporate/disclosure/press/2024/1106-01.html"
         }
       },
       recommendations: {
