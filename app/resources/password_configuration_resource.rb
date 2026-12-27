@@ -158,6 +158,16 @@ class PasswordConfigurationResource < ApplicationResource
           forbidden_types: [ "symbols" ],
           special_requirement: "Must combine uppercase letters, lowercase letters and numbers.",
           site_url: "https://members.fujidream.co.jp/memberinfomation/register"
+        },
+        vpass: {
+          name: "Vpass（三井住友カード）",
+          length: Www::SmbcCardCom::PASSWORD_LENGTH,
+          min_length: Www::SmbcCardCom::MIN_LENGTH,
+          max_length: Www::SmbcCardCom::MAX_LENGTH,
+          required_types: [ "letters", "numbers" ],
+          forbidden_types: [ "symbols" ],
+          special_requirement: "Must mix letters and numbers. Must differ from the Vpass ID.",
+          site_url: "https://faq-mem.smbc-card.com/--69969b9ed62a40eaeef92653"
         }
       },
       recommendations: {

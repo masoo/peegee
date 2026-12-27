@@ -27,5 +27,6 @@ Rails.application.routes.draw do
   get "sonybank.jp", to: "sonybank_jp#index", as: "sonybank_jp"
   get "bank-daiwa.co.jp", to: "bank_daiwa_co_jp#index", as: "bank_daiwa_co_jp"
   get "fujidream.co.jp", to: "fujidream_co_jp#index", as: "fujidream_co_jp"
+  get "smbc-card.com", to: "smbc_card_com#index", as: "smbc_card_com"
   match "mcp", to: "mcp#handle", via: [ :get, :post, :delete ]
 end

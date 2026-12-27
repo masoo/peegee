@@ -18,6 +18,7 @@
     sonybank: { label: 'Sony Bank', hint: '8-32 chars · letters + numbers (+ symbols)', endpoint: '/sonybank.jp.json' },
     daiwanext: { label: 'Daiwa Next Bank', hint: '8-10 chars · upper + lower + number', endpoint: '/bank-daiwa.co.jp.json' },
     fda: { label: 'FDA Members', hint: '8-16 chars · upper + lower + number', endpoint: '/fujidream.co.jp.json' },
+    vpass: { label: 'Vpass', hint: '6-20 chars · letters + numbers (no symbols)', endpoint: '/smbc-card.com.json' },
   };
   const SITE_JA = {
     kuroneko: { label: 'クロネコメンバーズ', hint: '8〜15文字 · 英字 + 数字 + 記号',           endpoint: '/kuronekoyamato.co.jp.json' },
@@ -33,6 +34,7 @@
     sonybank: { label: 'ソニー銀行', hint: '8〜32文字 · 英字 + 数字（記号も可）', endpoint: '/sonybank.jp.json' },
     daiwanext: { label: '大和ネクスト銀行', hint: '8〜10文字 · 大文字 + 小文字 + 数字', endpoint: '/bank-daiwa.co.jp.json' },
     fda: { label: 'FDAメンバーズ', hint: '8〜16文字 · 大文字 + 小文字 + 数字', endpoint: '/fujidream.co.jp.json' },
+    vpass: { label: 'Vpass（三井住友カード）', hint: '6〜20文字 · 英字 + 数字（記号なし）', endpoint: '/smbc-card.com.json' },
   };
   const SITE = new Proxy({}, { get: (_, k) => (isJa() ? SITE_JA : SITE_EN)[k] });
 
