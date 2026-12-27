@@ -138,6 +138,16 @@ class PasswordConfigurationResource < ApplicationResource
           allowed_symbols: Www::SonybankJp::SONYBANK_SYMBOLS.join,
           special_requirement: "Must include at least one letter and one number; symbols are optional and limited to the published set.",
           site_url: "https://sonybank.jp/corporate/disclosure/press/2024/1106-01.html"
+        },
+        daiwa_next_bank: {
+          name: "大和ネクスト銀行",
+          length: Www::BankDaiwaCoJp::PASSWORD_LENGTH,
+          min_length: Www::BankDaiwaCoJp::MIN_LENGTH,
+          max_length: Www::BankDaiwaCoJp::MAX_LENGTH,
+          required_types: [ "uppercase", "lowercase", "numbers" ],
+          forbidden_types: [ "symbols" ],
+          special_requirement: "Must include a number, an uppercase letter and a lowercase letter.",
+          site_url: "https://www.bank-daiwa.co.jp/faq/detail/1018.html"
         }
       },
       recommendations: {

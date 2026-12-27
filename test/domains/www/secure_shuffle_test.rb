@@ -6,7 +6,8 @@ class SecureShuffleTest < ActiveSupport::TestCase
     Www::RakutenBankCoJp, Www::SbisecCoJp, Www::SmartExJp, Www::AirdoJp,
     Www::BkMufgJp,
     Www::JibunbankCoJp,
-    Www::SonybankJp
+    Www::SonybankJp,
+    Www::BankDaiwaCoJp
   ].freeze
 
   # Ruby's default random number generator is predictable, so generators must not draw from it.

@@ -98,6 +98,20 @@ class PasswordToolsTest < ActiveSupport::TestCase
     assert_includes result[:available_sites], "sony_bank"
   end
 
+  test "SiteSpecificPasswordTool generates a password for Daiwa Next Bank" do
+    result = SiteSpecificPasswordTool.new.call(site: "daiwa_next_bank")
+
+    assert_equal "Daiwa Next Bank", result[:site]
+    assert_equal 10, result[:password].length
+    assert_equal 8, result[:requirements][:length][:min]
+  end
+
+  test "SiteSpecificPasswordTool lists daiwa_next_bank in available sites" do
+    result = SiteSpecificPasswordTool.new.call(site: "unknown")
+
+    assert_includes result[:available_sites], "daiwa_next_bank"
+  end
+
   test "PasswordStrengthTool evaluates a given password with guesses_log10" do
     result = PasswordStrengthTool.new.call(password: "correct horse battery staple")
 

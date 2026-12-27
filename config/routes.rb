@@ -25,5 +25,6 @@ Rails.application.routes.draw do
   get "bk.mufg.jp", to: "bk_mufg_jp#index", as: "bk_mufg_jp"
   get "jibunbank.co.jp", to: "jibunbank_co_jp#index", as: "jibunbank_co_jp"
   get "sonybank.jp", to: "sonybank_jp#index", as: "sonybank_jp"
+  get "bank-daiwa.co.jp", to: "bank_daiwa_co_jp#index", as: "bank_daiwa_co_jp"
   match "mcp", to: "mcp#handle", via: [ :get, :post, :delete ]
 end
