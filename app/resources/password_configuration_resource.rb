@@ -218,6 +218,16 @@ class PasswordConfigurationResource < ApplicationResource
           forbidden_types: [ "symbols" ],
           special_requirement: "Login password for Mizuho Direct. Must mix letters and numbers; case-sensitive.",
           site_url: "https://www.faq.mizuhobank.co.jp/faq/show/250?site_domain=default"
+        },
+        aeon_bank: {
+          name: "イオン銀行",
+          length: Www::AeonbankCoJp::PASSWORD_LENGTH,
+          min_length: Www::AeonbankCoJp::MIN_LENGTH,
+          max_length: Www::AeonbankCoJp::MAX_LENGTH,
+          required_types: [ "letters", "numbers" ],
+          forbidden_types: [ "symbols" ],
+          special_requirement: "Login password for AEON Bank Direct. Must mix letters and numbers; case-sensitive.",
+          site_url: "https://www.aeonbank.co.jp/guide/taiken/01_initial_registration/KBC11BN003B.html"
         }
       },
       recommendations: {
