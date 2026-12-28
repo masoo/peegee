@@ -182,6 +182,20 @@ class PasswordToolsTest < ActiveSupport::TestCase
     assert_includes result[:available_sites], "lawson_bank"
   end
 
+  test "SiteSpecificPasswordTool generates a password for Resona Bank" do
+    result = SiteSpecificPasswordTool.new.call(site: "resona_bank")
+
+    assert_equal "Resona Bank", result[:site]
+    assert_equal 12, result[:password].length
+    assert_equal 8, result[:requirements][:length][:min]
+  end
+
+  test "SiteSpecificPasswordTool lists resona_bank in available sites" do
+    result = SiteSpecificPasswordTool.new.call(site: "unknown")
+
+    assert_includes result[:available_sites], "resona_bank"
+  end
+
   test "PasswordStrengthTool evaluates a given password with guesses_log10" do
     result = PasswordStrengthTool.new.call(password: "correct horse battery staple")
 

@@ -198,6 +198,16 @@ class PasswordConfigurationResource < ApplicationResource
           allowed_symbols: Www::LawsonbankJp::LAWSONBANK_SYMBOLS.join,
           special_requirement: "Login password for Lawson Bank Direct. At least 2 of {letters, numbers, symbols}; generated passwords include all 3 and use a subset of the published symbols.",
           site_url: "https://vd.lawsonbank.jp/im2l/page/lb/"
+        },
+        resona_bank: {
+          name: "りそな銀行（マイゲート）",
+          length: Www::ResonabankCoJp::PASSWORD_LENGTH,
+          min_length: Www::ResonabankCoJp::MIN_LENGTH,
+          max_length: Www::ResonabankCoJp::MAX_LENGTH,
+          required_types: [ "letters", "numbers" ],
+          forbidden_types: [ "symbols" ],
+          special_requirement: "Login password for My Gate. Must mix letters and numbers; case-sensitive.",
+          site_url: "https://www.resonabank.co.jp/kojin/app/faq/faq_smartapp_0021.html"
         }
       },
       recommendations: {
