@@ -17,6 +17,7 @@ class PasswordCachingTest < ActionDispatch::IntegrationTest
     /mizuhobank.co.jp
     /aeonbank.co.jp
     /starflyer.jp
+    /yahoo.co.jp
   ].freeze
 
   test "password responses are not stored in caches" do

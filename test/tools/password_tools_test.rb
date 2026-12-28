@@ -238,6 +238,20 @@ class PasswordToolsTest < ActiveSupport::TestCase
     assert_includes result[:available_sites], "star_flyer"
   end
 
+  test "SiteSpecificPasswordTool generates a password for Yahoo! JAPAN" do
+    result = SiteSpecificPasswordTool.new.call(site: "yahoo_japan")
+
+    assert_equal "Yahoo! JAPAN", result[:site]
+    assert_equal 32, result[:password].length
+    assert_equal 15, result[:requirements][:length][:min]
+  end
+
+  test "SiteSpecificPasswordTool lists yahoo_japan in available sites" do
+    result = SiteSpecificPasswordTool.new.call(site: "unknown")
+
+    assert_includes result[:available_sites], "yahoo_japan"
+  end
+
   test "PasswordStrengthTool evaluates a given password with guesses_log10" do
     result = PasswordStrengthTool.new.call(password: "correct horse battery staple")
 

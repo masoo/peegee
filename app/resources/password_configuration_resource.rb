@@ -238,6 +238,16 @@ class PasswordConfigurationResource < ApplicationResource
           allowed_symbols: Www::StarflyerJp::STARFLYER_SYMBOLS.join,
           special_requirement: "Must include uppercase, lowercase, a number and a symbol. The max length and symbol set come from the validation pattern loaded by the member site, not from published guidance.",
           site_url: "https://www.starflyer.jp/mp/member/register"
+        },
+        yahoo_japan: {
+          name: "Yahoo! JAPAN ID",
+          length: Www::YahooCoJp::PASSWORD_LENGTH,
+          min_length: Www::YahooCoJp::MIN_LENGTH,
+          max_length: Www::YahooCoJp::MAX_LENGTH,
+          required_types: [ "uppercase", "lowercase", "numbers", "symbols" ],
+          allowed_symbols: Www::YahooCoJp::YAHOO_SYMBOLS.join,
+          special_requirement: "No character type is mandatory. Some characters and combinations such as '<' and '&{' are rejected, so generated passwords use a subset of the published symbols.",
+          site_url: "https://support.yahoo-net.jp/PccLogin/s/article/H000004639"
         }
       },
       recommendations: {
