@@ -23,6 +23,7 @@
     peach: { label: 'Peach', hint: '8-32 chars · letters + numbers (+ symbols)', endpoint: '/flypeach.com.json' },
     lawsonbank: { label: 'Lawson Bank', hint: '12-32 chars · 2+ of letters/numbers/symbols', endpoint: '/lawsonbank.jp.json' },
     resona: { label: 'Resona Bank', hint: '8-12 chars · letters + numbers (no symbols)', endpoint: '/resonabank.co.jp.json' },
+    mizuho: { label: 'Mizuho Bank', hint: '6-32 chars · letters + numbers (no symbols)', endpoint: '/mizuhobank.co.jp.json' },
   };
   const SITE_JA = {
     kuroneko: { label: 'クロネコメンバーズ', hint: '8〜15文字 · 英字 + 数字 + 記号',           endpoint: '/kuronekoyamato.co.jp.json' },
@@ -43,6 +44,7 @@
     peach: { label: 'Peach', hint: '8〜32文字 · 英字 + 数字（記号も可）', endpoint: '/flypeach.com.json' },
     lawsonbank: { label: 'ローソン銀行', hint: '12〜32文字 · 英字/数字/記号から2種類以上', endpoint: '/lawsonbank.jp.json' },
     resona: { label: 'りそな銀行', hint: '8〜12文字 · 英字 + 数字（記号なし）', endpoint: '/resonabank.co.jp.json' },
+    mizuho: { label: 'みずほ銀行', hint: '6〜32文字 · 英字 + 数字（記号なし）', endpoint: '/mizuhobank.co.jp.json' },
   };
   const SITE = new Proxy({}, { get: (_, k) => (isJa() ? SITE_JA : SITE_EN)[k] });
 

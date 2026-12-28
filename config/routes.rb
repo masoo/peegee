@@ -32,5 +32,6 @@ Rails.application.routes.draw do
   get "flypeach.com", to: "flypeach_com#index", as: "flypeach_com"
   get "lawsonbank.jp", to: "lawsonbank_jp#index", as: "lawsonbank_jp"
   get "resonabank.co.jp", to: "resonabank_co_jp#index", as: "resonabank_co_jp"
+  get "mizuhobank.co.jp", to: "mizuhobank_co_jp#index", as: "mizuhobank_co_jp"
   match "mcp", to: "mcp#handle", via: [ :get, :post, :delete ]
 end

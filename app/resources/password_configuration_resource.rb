@@ -208,6 +208,16 @@ class PasswordConfigurationResource < ApplicationResource
           forbidden_types: [ "symbols" ],
           special_requirement: "Login password for My Gate. Must mix letters and numbers; case-sensitive.",
           site_url: "https://www.resonabank.co.jp/kojin/app/faq/faq_smartapp_0021.html"
+        },
+        mizuho_bank: {
+          name: "みずほ銀行（みずほダイレクト）",
+          length: Www::MizuhobankCoJp::PASSWORD_LENGTH,
+          min_length: Www::MizuhobankCoJp::MIN_LENGTH,
+          max_length: Www::MizuhobankCoJp::MAX_LENGTH,
+          required_types: [ "letters", "numbers" ],
+          forbidden_types: [ "symbols" ],
+          special_requirement: "Login password for Mizuho Direct. Must mix letters and numbers; case-sensitive.",
+          site_url: "https://www.faq.mizuhobank.co.jp/faq/show/250?site_domain=default"
         }
       },
       recommendations: {
