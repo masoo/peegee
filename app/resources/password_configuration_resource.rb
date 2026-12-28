@@ -188,6 +188,16 @@ class PasswordConfigurationResource < ApplicationResource
           allowed_symbols: Www::FlypeachCom::PEACH_SYMBOLS.join,
           special_requirement: "Must include both letters and numbers; symbols are optional.",
           site_url: "https://booking.flypeach.com/jp/members/register"
+        },
+        lawson_bank: {
+          name: "ローソン銀行（ローソン銀行ダイレクト）",
+          length: Www::LawsonbankJp::PASSWORD_LENGTH,
+          min_length: Www::LawsonbankJp::MIN_LENGTH,
+          max_length: Www::LawsonbankJp::MAX_LENGTH,
+          required_types: [ "letters", "numbers", "symbols" ],
+          allowed_symbols: Www::LawsonbankJp::LAWSONBANK_SYMBOLS.join,
+          special_requirement: "Login password for Lawson Bank Direct. At least 2 of {letters, numbers, symbols}; generated passwords include all 3 and use a subset of the published symbols.",
+          site_url: "https://vd.lawsonbank.jp/im2l/page/lb/"
         }
       },
       recommendations: {

@@ -2,7 +2,7 @@
 class ApplicationController < ActionController::Base
   include ClientRateLimiting
 
-  # The top page alone sends 18 requests (itself, the main generator and 16 site-specific ones).
+  # The top page alone sends 19 requests (itself, the main generator and 17 site-specific ones).
   limit_client_requests to: 120, within: 1.minute, scope: "web"
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
