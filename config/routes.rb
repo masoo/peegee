@@ -29,5 +29,6 @@ Rails.application.routes.draw do
   get "fujidream.co.jp", to: "fujidream_co_jp#index", as: "fujidream_co_jp"
   get "smbc-card.com", to: "smbc_card_com#index", as: "smbc_card_com"
   get "jp-bank.japanpost.jp", to: "jp_bank_japanpost_jp#index", as: "jp_bank_japanpost_jp"
+  get "flypeach.com", to: "flypeach_com#index", as: "flypeach_com"
   match "mcp", to: "mcp#handle", via: [ :get, :post, :delete ]
 end
