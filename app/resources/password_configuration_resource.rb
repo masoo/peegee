@@ -228,6 +228,16 @@ class PasswordConfigurationResource < ApplicationResource
           forbidden_types: [ "symbols" ],
           special_requirement: "Login password for AEON Bank Direct. Must mix letters and numbers; case-sensitive.",
           site_url: "https://www.aeonbank.co.jp/guide/taiken/01_initial_registration/KBC11BN003B.html"
+        },
+        star_flyer: {
+          name: "スターフライヤー（STAR LINK）",
+          length: Www::StarflyerJp::PASSWORD_LENGTH,
+          min_length: Www::StarflyerJp::MIN_LENGTH,
+          max_length: Www::StarflyerJp::MAX_LENGTH,
+          required_types: [ "uppercase", "lowercase", "numbers", "symbols" ],
+          allowed_symbols: Www::StarflyerJp::STARFLYER_SYMBOLS.join,
+          special_requirement: "Must include uppercase, lowercase, a number and a symbol. The max length and symbol set come from the validation pattern loaded by the member site, not from published guidance.",
+          site_url: "https://www.starflyer.jp/mp/member/register"
         }
       },
       recommendations: {
