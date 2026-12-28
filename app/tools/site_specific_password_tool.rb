@@ -5,7 +5,7 @@ class SiteSpecificPasswordTool < ApplicationTool
 
   input_schema(
     properties: {
-      site: { type: "string", minLength: 1, description: "Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal, ana, airdo, mufg_bank, au_jibun_bank, sony_bank, daiwa_next_bank, fda, vpass, yucho_bank, peach, lawson_bank, resona_bank, mizuho_bank, aeon_bank" }
+      site: { type: "string", minLength: 1, description: "Site name: sbi_securities, nenkinnet, kuroneko_members, smart_ex, rakuten_bank, jal, ana, airdo, mufg_bank, au_jibun_bank, sony_bank, daiwa_next_bank, fda, vpass, yucho_bank, peach, lawson_bank, resona_bank, mizuho_bank, aeon_bank, star_flyer" }
     },
     required: [ "site" ]
   )
@@ -52,10 +52,12 @@ class SiteSpecificPasswordTool < ApplicationTool
       generate_password(generator: Www::MizuhobankCoJp.new, site: "Mizuho Bank")
     when "aeon_bank", "aeonbank"
       generate_password(generator: Www::AeonbankCoJp.new, site: "AEON Bank")
+    when "star_flyer", "starflyer", "star_link"
+      generate_password(generator: Www::StarflyerJp.new, site: "STAR LINK")
     else
       {
         error: "Unknown site: #{site}",
-        available_sites: [ "sbi_securities", "nenkinnet", "kuroneko_members", "smart_ex", "rakuten_bank", "jal", "ana", "airdo", "mufg_bank", "au_jibun_bank", "sony_bank", "daiwa_next_bank", "fda", "vpass", "yucho_bank", "peach", "lawson_bank", "resona_bank", "mizuho_bank", "aeon_bank" ]
+        available_sites: [ "sbi_securities", "nenkinnet", "kuroneko_members", "smart_ex", "rakuten_bank", "jal", "ana", "airdo", "mufg_bank", "au_jibun_bank", "sony_bank", "daiwa_next_bank", "fda", "vpass", "yucho_bank", "peach", "lawson_bank", "resona_bank", "mizuho_bank", "aeon_bank", "star_flyer" ]
       }
     end
   end
