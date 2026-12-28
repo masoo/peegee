@@ -248,6 +248,15 @@ class PasswordConfigurationResource < ApplicationResource
           allowed_symbols: Www::YahooCoJp::YAHOO_SYMBOLS.join,
           special_requirement: "No character type is mandatory. Some characters and combinations such as '<' and '&{' are rejected, so generated passwords use a subset of the published symbols.",
           site_url: "https://support.yahoo-net.jp/PccLogin/s/article/H000004639"
+        },
+        seven_bank: {
+          name: "セブン銀行（ダイレクトバンキング）",
+          length: Www::SevenbankCoJp::PASSWORD_LENGTH,
+          min_length: Www::SevenbankCoJp::MIN_LENGTH,
+          max_length: Www::SevenbankCoJp::MAX_LENGTH,
+          required_types: [ "letters", "numbers" ],
+          special_requirement: "Logon password for Direct Banking. Must include both letters and numbers; case-sensitive. Generated passwords use letters and numbers only.",
+          site_url: "https://faqsearch.sevenbank.co.jp/answer/68c01c3c0aed5a17102b6177/"
         }
       },
       recommendations: {
