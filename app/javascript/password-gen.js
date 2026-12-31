@@ -27,6 +27,7 @@
     aeonbank: { label: 'AEON Bank', hint: '6-12 chars · letters + numbers (no symbols)', endpoint: '/aeonbank.co.jp.json' },
     starflyer: { label: 'STAR LINK', hint: '8-16 chars · upper + lower + number + symbol', endpoint: '/starflyer.jp.json' },
     yahoo: { label: 'Yahoo! JAPAN', hint: '15-32 chars · letters / numbers / symbols', endpoint: '/yahoo.co.jp.json' },
+    sevenbank: { label: 'Seven Bank', hint: '6-32 chars · letters + numbers', endpoint: '/sevenbank.co.jp.json' },
   };
   const SITE_JA = {
     kuroneko: { label: 'クロネコメンバーズ', hint: '8〜15文字 · 英字 + 数字 + 記号',           endpoint: '/kuronekoyamato.co.jp.json' },
@@ -51,6 +52,7 @@
     aeonbank: { label: 'イオン銀行', hint: '6〜12文字 · 英字 + 数字（記号なし）', endpoint: '/aeonbank.co.jp.json' },
     starflyer: { label: 'スターフライヤー', hint: '8〜16文字 · 大文字 + 小文字 + 数字 + 記号', endpoint: '/starflyer.jp.json' },
     yahoo: { label: 'Yahoo! JAPAN', hint: '15〜32文字 · 英字 / 数字 / 記号', endpoint: '/yahoo.co.jp.json' },
+    sevenbank: { label: 'セブン銀行', hint: '6〜32文字 · 英字 + 数字', endpoint: '/sevenbank.co.jp.json' },
   };
   const SITE = new Proxy({}, { get: (_, k) => (isJa() ? SITE_JA : SITE_EN)[k] });
 
